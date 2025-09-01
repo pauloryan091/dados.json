@@ -1,0 +1,45 @@
+#:kivy 2.3.0
+
+<Gerenciador>:
+    TelaInicial:
+    TelaBoasVindas:
+
+<TelaInicial>:
+    name: "inicial"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 20
+
+        Label:
+            text: "Digite seu nome:"
+            font_size: 24
+
+        TextInput:
+            id: campo_nome
+            multiline: False
+            font_size: 20
+
+        Button:
+            text: "Salvar"
+            font_size: 22
+            on_release: root.salvar_nome()
+
+<TelaBoasVindas>:
+    name: "boasvindas"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 20
+
+        Label:
+            id: mensagem
+            text: "Bem-vindo!"
+            font_size: 28
+
+        Button:
+            text: "Alterar Nome"
+            font_size: 22
+            on_release: app.root.current = "inicial"
